@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { Agent, LoadSkillsArgs, RunSkillArgs, RunSkillResult, SaveSkillArgs, Skill, SkillStoreSnapshot } from "../types";
+import type { Agent, ImportSkillArgs, LoadSkillsArgs, RunSkillArgs, RunSkillResult, SaveSkillArgs, Skill, SkillStoreSnapshot } from "../types";
 import { buildSkillMd, skillMdTemplate } from "./skillParser";
 
 export async function loadSkills(args: LoadSkillsArgs) {
@@ -8,6 +8,10 @@ export async function loadSkills(args: LoadSkillsArgs) {
 
 export async function saveSkill(args: SaveSkillArgs) {
   return invoke<void>("save_skill", { ...args });
+}
+
+export async function importSkillFile(args: ImportSkillArgs) {
+  return invoke<Skill>("import_skill_file", { ...args });
 }
 
 export async function deleteSkillFile(filePath: string, agentId: string, skillId: string, dirPath: string) {

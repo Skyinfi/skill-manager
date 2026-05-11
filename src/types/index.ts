@@ -87,6 +87,12 @@ export interface RunSkillArgs {
   skillDirPath?: string;
 }
 
+export interface ImportSkillArgs {
+  sourcePath: string;
+  dirPath: string;
+  agentId: string;
+}
+
 export interface RunSkillResult {
   success: boolean;
   output: string;

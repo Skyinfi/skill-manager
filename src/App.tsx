@@ -7,9 +7,9 @@ import { EditSkillModal } from "./components/modals/EditSkillModal";
 import { HeroPanel } from "./components/HeroPanel";
 import { ToolbarPanel } from "./components/ToolbarPanel";
 import { StoragePanel } from "./components/StoragePanel";
-import { useSkillStoreApi, skillSeedData } from "./store";
+import { useSkillStoreApi } from "./store";
 import { useFilteredSkills, useSelectedSkill, useCategoryOptions } from "./hooks/useSkills";
-import { runSkill as runSkillCommand, getDefaultSkillDir } from "./lib/tauri";
+import { runSkill as runSkillCommand, getDefaultSkillDir, importSkillFile } from "./lib/tauri";
 import "./App.css";
 
 function App() {
@@ -33,7 +33,6 @@ function App() {
   const toggleSkillStatus = useSkillStoreApi((state) => state.toggleSkillStatus);
   const saveSkillToDisk = useSkillStoreApi((state) => state.saveSkillToDisk);
   const deleteSkillFromDisk = useSkillStoreApi((state) => state.deleteSkillFromDisk);
-  const syncSkill = useSkillStoreApi((state) => state.syncSkill);
   const setError = useSkillStoreApi((state) => state.setError);
   const setLoading = useSkillStoreApi((state) => state.setLoading);
   const loadFromDisk = useSkillStoreApi((state) => state.loadFromDisk);
@@ -88,9 +87,30 @@ function App() {
     }
   };
 
-  const handleImport = () => {
-    const fallback = skillSeedData.skills.find((skill) => skill.agentId === selectedAgentId);
-    if (fallback) syncSkill({ ...fallback, updatedAt: new Date().toISOString() });
+  const handleImport = async () => {
+    if (!selectedAgentId) { setError("请先选择一个 Agent"); return; }
+    if (!skillDirPath) { setError("请先选择技能目录"); return; }
+    try {
+      setLoading(true);
+      setDismissedError(false);
+      const { open } = await import("@tauri-apps/plugin-dialog");
+      const selected = await open({
+        multiple: true,
+        filters: [{ name: "Markdown Skill", extensions: ["md"] }],
+      });
+      const paths = Array.isArray(selected) ? selected : selected ? [selected] : [];
+      if (paths.length === 0) return;
+      for (const sourcePath of paths) {
+        await importSkillFile({ sourcePath, dirPath: skillDirPath, agentId: selectedAgentId });
+      }
+      await loadFromDisk({ dirPath: skillDirPath });
+      setError(null);
+      setRunResult(`已导入 ${paths.length} 个 SKILL 文件`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "导入失败");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleSaveToDisk = async () => {

@@ -51,7 +51,6 @@ export function validateParam(param: ParamDraft): ParamError {
     if (!param.options || param.options.length === 0) errors.options = "select 类型至少需要 1 个选项";
     if (!param.optionsInput?.trim()) errors.options = errors.options ?? "请输入 select 选项 JSON";
   }
-  if (param.description && param.description.length > 120) errors.description = "description 不建议超过 120 个字符";
   return errors;
 }
 
@@ -59,9 +58,7 @@ export function validateSkillForm(form: SkillFormValue, params: ParamDraft[]): F
   const errors: FormError = { params: [] };
   if (!form.agentId) errors.agentId = "请选择所属 Agent";
   if (!form.name.trim()) errors.name = "名称不能为空";
-  if (form.name.trim().length < 2) errors.name = errors.name ?? "名称至少 2 个字符";
   if (!form.description.trim()) errors.description = "描述不能为空";
-  if (normalizeTags(form.tags).length === 0) errors.tags = "请至少添加 1 个标签，便于搜索和维护";
   params.forEach((param, index) => {
     const paramError = validateParam(param);
     if (Object.keys(paramError).length > 0) errors.params![index] = paramError;

@@ -14,7 +14,7 @@ export function SkillGrid({ skills, selectedSkillId, onSelectSkill }: Props) {
       <div className="panel-header">
         <div>
           <p className="eyebrow">Skills</p>
-          <h2>技能卡片</h2>
+          <h2>技能列表</h2>
         </div>
         <span className="muted">{skills.length} 个结果</span>
       </div>
@@ -26,7 +26,7 @@ export function SkillGrid({ skills, selectedSkillId, onSelectSkill }: Props) {
           description="尝试切换 Agent、修改搜索词或调整分类筛选。"
         />
       ) : (
-        <div className="grid">
+        <div className="skill-list">
           {skills.map((skill) => (
             <SkillCard key={skill.id} skill={skill} active={skill.id === selectedSkillId} onSelect={onSelectSkill} />
           ))}

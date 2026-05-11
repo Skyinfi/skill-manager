@@ -8,32 +8,29 @@ export type SkillFileContent = {
 };
 
 export const skillMdTemplate = `---
-id: <skill-id>
-agentId: <agent-id>
-name: <skill-name>
-description: <short-description>
-category: retrieval
-status: draft
-tags:
-  - tag-a
-  - tag-b
-params: []
-filePath: ""
-callCount: 0
-avgLatencyMs: 0
-createdAt: 1970-01-01T00:00:00.000Z
-updatedAt: 1970-01-01T00:00:00.000Z
+name: my-command
+description: 这个命令做什么。用于 [触发条件]。
+argument-hint: [可选参数]
+allowed-tools: Bash(npm *), Read, Grep
 ---
 
-# <skill-name>
+# Command Title
 
-## Description
+## 上下文
 
-<short-description>
+- 当前分支：!\`git branch --show-current\`
+- 相关文件：@package.json
 
-## Implementation
+## 指令
 
-Write the skill implementation here.
+1. 第一步
+2. 第二步，参数：$ARGUMENTS
+3. 第三步
+
+## 输出格式
+
+- 如何格式化回复
+- 需要包含什么
 `;
 
 function defaultFrontmatter(path?: string): SkillFrontmatter {
@@ -115,15 +112,8 @@ function parseFrontmatter(raw: string): SkillFrontmatter | null {
 export function validateFrontmatter(fm: Partial<SkillFrontmatter> | null): string[] {
   if (!fm) return ["frontmatter 为空"];
   const errors: string[] = [];
-  if (!fm.id?.trim()) errors.push("id 缺失");
   if (!fm.name?.trim()) errors.push("name 缺失");
-  if (!fm.agentId?.trim()) errors.push("agentId 缺失");
-  if (fm.category && !["retrieval", "file", "api", "data", "code", "other"].includes(fm.category)) {
-    errors.push(`category "${fm.category}" 不是合法值`);
-  }
-  if (fm.status && !["active", "draft", "disabled"].includes(fm.status)) {
-    errors.push(`status "${fm.status}" 不是合法值`);
-  }
+  if (!fm.description?.trim()) errors.push("description 缺失");
   return errors;
 }
 
@@ -138,20 +128,9 @@ export function parseSkillMd(contents: string, filePath?: string): SkillFileCont
 
 export function buildSkillMd(skill: Skill, body?: string) {
   const payload = {
-    id: skill.id,
-    agentId: skill.agentId,
     name: skill.name,
     description: skill.description,
-    category: skill.category,
-    status: skill.status,
-    tags: skill.tags,
-    params: skill.params,
-    filePath: skill.filePath ?? "",
-    callCount: skill.callCount,
-    avgLatencyMs: skill.avgLatencyMs,
-    createdAt: skill.createdAt,
-    updatedAt: skill.updatedAt,
-  } satisfies SkillFrontmatter;
+  };
   const frontmatter = `---\n${YAML.stringify(payload).trim()}\n---`;
   const implementation = body ?? skill.description;
   return `${frontmatter}\n\n# ${skill.name}\n\n## Description\n\n${skill.description}\n\n## Implementation\n\n${implementation}\n`;
