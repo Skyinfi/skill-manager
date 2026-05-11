@@ -1,0 +1,47 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Tauri / Rust (Cargo output; Tauri CLI generated schemas under gen/)
+src-tauri/target
+src-tauri/gen
+
+# Environment & secrets (track .env.example if you add one)
+.env
+.env.*
+!.env.example
+
+# TypeScript incremental
+*.tsbuildinfo
+
+# Vite cache (when present at repo root)
+.vite
+
+# Test / coverage output
+coverage
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

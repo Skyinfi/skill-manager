@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where claude-mem *)",
+      "Bash(where npx *)",
+      "Bash(where node *)",
+      "Bash(where sh *)",
+      "Bash(where bash *)",
+      "Bash(node \"C:\\\\Users\\\\sunjie\\\\.claude\\\\plugins\\\\cache\\\\thedotmack\\\\claude-mem\\\\13.0.1\\\\scripts\\\\mcp-server.cjs\" --help)",
+      "Bash(sh *)",
+      "Bash(node \"C:\\\\Users\\\\sunjie\\\\.claude\\\\plugins\\\\cache\\\\thedotmack\\\\claude-mem\\\\13.0.1\\\\scripts\\\\mcp-server.cjs\")",
+      "Bash(node *)",
+      "Bash(npm install *)",
+      "Bash(bun install *)",
+      "Bash(bun config *)",
+      "Bash(BUN_CONFIG_REGISTRY=https://registry.npmmirror.com bun install)",
+      "mcp__plugin_context-mode_context-mode__ctx_batch_execute",
+      "Bash(npm run *)",
+      "Bash(cargo test *)",
+      "Bash(cargo build *)"
+    ]
+  }
+}

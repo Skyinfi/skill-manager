@@ -1,0 +1,27 @@
+:root {
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  background: radial-gradient(circle at top left, rgba(84, 105, 255, 0.35), transparent 28%),
+    radial-gradient(circle at top right, rgba(50, 213, 196, 0.22), transparent 30%),
+    linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 45%, var(--color-bg-tertiary) 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+body { min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button { border: 0; cursor: pointer; }
+textarea, select {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-input);
+  color: inherit;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+textarea { min-height: 110px; resize: vertical; }
