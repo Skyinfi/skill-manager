@@ -68,7 +68,7 @@ export function AgentSidebar({ agents, selectedAgentId, onSelectAgent, skills, o
                   <span>{agent.description}</span>
                 </div>
                 <Badge tone={agent.status === "active" ? "active" : "neutral"}>{agentStatusLabel[agent.status]}</Badge>
-                <div style={{ display: "flex", gap: 6, marginLeft: "auto" }}>
+                <div style={{ display: "flex", gap: 6, marginLeft: "auto", flexWrap: "wrap" }}>
                   <button className="ghost-button" onClick={(e) => { e.stopPropagation(); setEditingAgent(agent); setMode("edit"); }}>编辑</button>
                   <button className="ghost-button" onClick={(e) => { e.stopPropagation(); onToggleAgentStatus(agent.id); }}>{agent.status === "active" ? "停用" : "启用"}</button>
                   <button className="ghost-button" onClick={(e) => { e.stopPropagation(); onMoveAgent(agent.id, "up"); }} disabled={index === 0}>上移</button>
